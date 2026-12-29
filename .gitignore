@@ -1,0 +1,5 @@
+/engine/*
+!/engine/mods/
+/engine/mods/*
+!/engine/mods/ArtistCatty/
+/.analysis-venv/

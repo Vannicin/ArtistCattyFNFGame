@@ -1,0 +1,13 @@
+<!DOCTYPE codename-engine-character>
+<character sprite="poses" scale="2" icon="face" color="#47DFFA" isPlayer="true" flipX="true">
+  <anim name="idle" anim="catty0" fps="12" loop="false"/>
+  <anim name="singLEFT" anim="catty1" fps="12" loop="false"/>
+  <anim name="singLEFTmiss" anim="catty1" fps="12" loop="false"/>
+  <anim name="singDOWN" anim="catty2" fps="12" loop="false"/>
+  <anim name="singDOWNmiss" anim="catty2" fps="12" loop="false"/>
+  <anim name="singUP" anim="catty3" fps="12" loop="false"/>
+  <anim name="singUPmiss" anim="catty3" fps="12" loop="false"/>
+  <anim name="singRIGHT" anim="catty4" fps="12" loop="false"/>
+  <anim name="singRIGHTmiss" anim="catty4" fps="12" loop="false"/>
+  <anim name="hey" anim="catty5" fps="12" loop="false"/>
+</character>

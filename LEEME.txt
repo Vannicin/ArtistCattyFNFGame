@@ -1,0 +1,8 @@
+BLUE CAT BATTLE (PC y Móvil)
+============================
+Cómo jugar:
+1. Descomprime este archivo con WinRAR (o cualquier extractor ZIP).
+2. Abre el archivo 'index.html' en tu navegador (Chrome, Edge, Safari, Firefox).
+   - En PC: usa las flechas del teclado (← ↓ ↑ →) o las teclas W A S D / D F J K.
+   - En móvil: toca las flechas en la parte inferior de la pantalla.
+3. ¡Asegúrate de mantener 'index.html', 'music.mp3' y 'bg.png' en la misma carpeta!

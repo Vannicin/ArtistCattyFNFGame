@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>FNF: Blue Cat Battle</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: #140824;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: #fff;
+  }
+  #game-wrap {
+    position: relative;
+    width: 100vw; height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  canvas {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  /* Overlay Screens */
+  .overlay {
+    position: absolute; inset: 0;
+    background: rgba(15, 6, 30, 0.82);
+    backdrop-filter: blur(6px);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    z-index: 20; text-align: center; padding: 20px;
+  }
+  .overlay.hidden { display: none; }
+  .title {
+    font-size: clamp(2rem, 6vw, 4rem);
+    font-weight: 900;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, #62e3ff, #ff4fb8, #ffae42);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 4px 24px rgba(98,227,255,0.35);
+    margin-bottom: 10px;
+  }
+  .subtitle {
+    font-size: clamp(0.95rem, 2.5vw, 1.25rem);
+    color: #e2d8f3;
+    max-width: 560px;
+    margin-bottom: 24px;
+    line-height: 1.4;
+  }
+  .btn {
+    padding: 14px 36px;
+    font-size: 1.2rem;
+    font-weight: 800;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #00d4ff, #ff2ea6);
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 6px 24px rgba(255,46,166,0.45);
+    transition: transform 0.12s, box-shadow 0.12s;
+  }
+  .btn:active { transform: scale(0.95); }
+  .controls-hint {
+    margin-top: 18px;
+    font-size: 0.9rem;
+    color: #cbbfe0;
+  }
+  /* Mobile Touch Controls */
+  #touch-controls {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: clamp(10px, 3vw, 22px);
+    z-index: 10;
+  }
+  .t-btn {
+    width: clamp(58px, 16vw, 76px);
+    height: clamp(58px, 16vw, 76px);
+    border-radius: 50%;
+    border: 3px solid rgba(255,255,255,0.75);
+    background: rgba(20, 10, 40, 0.55);
+    color: #fff;
+    font-size: clamp(1.5rem, 5vw, 2.2rem);
+    font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.45);
+    touch-action: manipulation;
+  }
+  .t-btn.active {
+    transform: scale(0.9);
+    background: rgba(98, 227, 255, 0.8);
+    border-color: #fff;
+  }
+  .t-left.active { background: #c24b99; }
+  .t-down.active { background: #00ffff; color: #002; }
+  .t-up.active { background: #12fa05; color: #002; }
+  .t-right.active { background: #f9393f; }
+  #hud-bar {
+    position: absolute;
+    top: 10px; left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.5);
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: clamp(0.8rem, 2.2vw, 1rem);
+    font-weight: 700;
+    z-index: 10;
+    white-space: nowrap;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+</style>
+</head>
+<body>
+<div id="game-wrap">
+  <canvas id="canvas"></canvas>
+
+  <div id="hud-bar">Score: <span id="score">0</span> | Misses: <span id="misses">0</span> | Combo: <span id="combo">0</span> | <span id="rating">READY</span></div>
+
+  <div id="touch-controls">
+    <button class="t-btn t-left" data-lane="0">←</button>
+    <button class="t-btn t-down" data-lane="1">↓</button>
+    <button class="t-btn t-up" data-lane="2">↑</button>
+    <button class="t-btn t-right" data-lane="3">→</button>
+  </div>
+
+  <div id="start-screen" class="overlay">
+    <div class="title">BLUE CAT BATTLE</div>
+    <div class="subtitle">
+      ¡Ayuda a la gata de pelo azul a cantar la canción mientras el de la capucha morada fuma en la bocina!
+    </div>
+    <button id="start-btn" class="btn">JUGAR ▶</button>
+    <div class="controls-hint">
+      <b>PC:</b> Flechas (← ↓ ↑ →) o W A S D / D F J K<br>
+      <b>Móvil:</b> Toca las flechas de abajo
+    </div>
+  </div>
+
+  <div id="end-screen" class="overlay hidden">
+    <div class="title" id="end-title">¡BATALLA TERMINADA!</div>
+    <div class="subtitle" id="end-stats">Score: 0 | Misses: 0 | Max Combo: 0</div>
+    <button id="restart-btn" class="btn">VOLVER A JUGAR ↻</button>
+  </div>
+</div>
+
+<audio id="music" src="music.mp3" preload="auto"></audio>
+
+<script>
+(() => {
+  const canvas = document.getElementById('canvas');
+  const ctx = canvas.getContext('2d');
+  const music = document.getElementById('music');
+
+  const scoreEl = document.getElementById('score');
+  const missesEl = document.getElementById('misses');
+  const comboEl = document.getElementById('combo');
+  const ratingEl = document.getElementById('rating');
+
+  const startScreen = document.getElementById('start-screen');
+  const endScreen = document.getElementById('end-screen');
+  const endTitle = document.getElementById('end-title');
+  const endStats = document.getElementById('end-stats');
+
+  const bgImg = new Image();
+  bgImg.src = 'bg.png';
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  const laneColors = ['#c24b99', '#00e5ff', '#12fa05', '#f9393f'];
+  const laneSymbols = ['←', '↓', '↑', '→'];
+
+  let playing = false;
+  let score = 0;
+  let misses = 0;
+  let combo = 0;
+  let maxCombo = 0;
+  let health = 50; // 0 to 100
+  let notes = [];
+  let particles = [];
+  let smokePuffs = [];
+  let embers = [];
+  let floatTexts = [];
+  let lanePressed = [false, false, false, false];
+  let singPulse = 0;
+  let devilPulse = 0;
+  let bpm = 128;
+  let noteSpeed = 0.45; // px per ms scaled later
+
+  function buildChart(duration) {
+    const arr = [];
+    const beat = 60 / bpm;
+    // Intro starts ~2.0s after "3, 2, 1, GO!"
+    let t = 2.0;
+    let step = 0;
+    const patterns = [
+      [0, 1, 2, 3],
+      [0, 2, 1, 3],
+      [3, 2, 1, 0],
+      [0, 3, 1, 2],
+      [1, 1, 2, 3],
+      [0, 2, 2, 1]
+    ];
+    while (t < duration - 1.5) {
+      const pat = patterns[Math.floor(step / 4) % patterns.length];
+      const lane = pat[step % 4];
+      arr.push({ time: t, lane, hit: false, missed: false });
+      // Add occasional double/fast notes after 12s
+      if (t > 12 && step % 8 === 7) {
+        arr.push({ time: t + beat * 0.5, lane: (lane + 2) % 4, hit: false, missed: false });
+      }
+      t += (t > 18 && step % 6 === 5) ? beat * 0.5 : beat;
+      step++;
+    }
+    return arr;
+  }
+
+  function spawnSmoke() {
+    if (smokePuffs.length > 28) return;
+    // Around the purple hoodie guy's cigarette (~24% x, ~53% y)
+    smokePuffs.push({
+      x: canvas.width * 0.245 + (Math.random() - 0.5) * 14,
+      y: canvas.height * 0.53,
+      vx: -0.2 + (Math.random() - 0.5) * 0.4,
+      vy: -0.6 - Math.random() * 0.7,
+      r: 5 + Math.random() * 7,
+      alpha: 0.75
+    });
+  }
+
+  function spawnEmber() {
+    if (embers.length > 24) return;
+    // Around the devil on the right (~86% x, ~62% y)
+    embers.push({
+      x: canvas.width * (0.78 + Math.random() * 0.17),
+      y: canvas.height * (0.55 + Math.random() * 0.25),
+      vx: (Math.random() - 0.5) * 0.6,
+      vy: -0.8 - Math.random() * 1.1,
+      r: 2 + Math.random() * 3.5,
+      alpha: 1,
+      color: Math.random() > 0.5 ? '#ff9d00' : '#ff3d00'
+    });
+  }
+
+  function spawnSingNote(x, y, color) {
+    const syms = ['♪', '♫', '♬'];
+    particles.push({
+      x, y,
+      vx: (Math.random() - 0.5) * 2.5,
+      vy: -2.2 - Math.random() * 1.8,
+      sym: syms[Math.floor(Math.random() * syms.length)],
+      color,
+      alpha: 1,
+      life: 0
+    });
+  }
+
+  function addFloatText(text, color) {
+    floatTexts.push({
+      text, color,
+      x: canvas.width * 0.5,
+      y: canvas.height * 0.34,
+      alpha: 1,
+      vy: -1.1
+    });
+  }
+
+  function hitLane(lane) {
+    lanePressed[lane] = true;
+    const btns = document.querySelectorAll('.t-btn');
+    if (btns[lane]) btns[lane].classList.add('active');
+    if (!playing) return;
+
+    const now = music.currentTime;
+    let best = null;
+    let bestDiff = 0.22; // hit window seconds
+    for (const n of notes) {
+      if (!n.hit && !n.missed && n.lane === lane) {
+        const diff = Math.abs(n.time - now);
+        if (diff < bestDiff) {
+          bestDiff = diff;
+          best = n;
+        }
+      }
+    }
+
+    if (best) {
+      best.hit = true;
+      combo++;
+      if (combo > maxCombo) maxCombo = combo;
+      singPulse = 1.0;
+      health = Math.min(100, health + 4);
+      if (bestDiff < 0.075) {
+        score += 350;
+        addFloatText('SICK!!', '#00ffff');
+      } else if (bestDiff < 0.14) {
+        score += 200;
+        addFloatText('GOOD!', '#12fa05');
+      } else {
+        score += 100;
+        addFloatText('OK', '#ffd600');
+      }
+      spawnSingNote(canvas.width * 0.44, canvas.height * 0.48, laneColors[lane]);
+      updateHUD();
+    }
+  }
+
+  function releaseLane(lane) {
+    lanePressed[lane] = false;
+    const btns = document.querySelectorAll('.t-btn');
+    if (btns[lane]) btns[lane].classList.remove('active');
+  }
+
+  function updateHUD() {
+    scoreEl.textContent = score;
+    missesEl.textContent = misses;
+    comboEl.textContent = combo;
+    const r = misses === 0 ? 'S' : misses < 5 ? 'A' : misses < 12 ? 'B' : 'C';
+    ratingEl.textContent = r;
+  }
+
+  // Keyboard
+  const keyMap = {
+    ArrowLeft: 0, a: 0, A: 0, d: 0, D: 0,
+    ArrowDown: 1, s: 1, S: 1, f: 1, F: 1,
+    ArrowUp: 2, w: 2, W: 2, j: 2, J: 2,
+    ArrowRight: 3, k: 3, K: 3
+  };
+  window.addEventListener('keydown', (e) => {
+    if (e.repeat) return;
+    if (e.key in keyMap) {
+      e.preventDefault();
+      hitLane(keyMap[e.key]);
+    }
+  });
+  window.addEventListener('keyup', (e) => {
+    if (e.key in keyMap) releaseLane(keyMap[e.key]);
+  });
+
+  // Touch
+  document.querySelectorAll('.t-btn').forEach((btn) => {
+    const lane = Number(btn.dataset.lane);
+    btn.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      hitLane(lane);
+    });
+    btn.addEventListener('pointerup', () => releaseLane(lane));
+    btn.addEventListener('pointercancel', () => releaseLane(lane));
+    btn.addEventListener('pointerleave', () => releaseLane(lane));
+  });
+
+  function startGame() {
+    score = 0; misses = 0; combo = 0; maxCombo = 0; health = 50;
+    notes = []; particles = []; floatTexts = [];
+    updateHUD();
+    startScreen.classList.add('hidden');
+    endScreen.classList.add('hidden');
+
+    music.currentTime = 0;
+    const setup = () => {
+      const dur = music.duration && isFinite(music.duration) ? music.duration : 90;
+      notes = buildChart(dur);
+      playing = true;
+    };
+    if (music.readyState >= 1) setup();
+    else music.addEventListener('loadedmetadata', setup, { once: true });
+
+    music.play().catch(() => {});
+  }
+
+  music.addEventListener('ended', () => {
+    if (!playing) return;
+    playing = false;
+    endTitle.textContent = health >= 30 ? '¡VICTORIA!' : '¡INTÉNTALO DE NUEVO!';
+    endStats.textContent = `Score: ${score} | Misses: ${misses} | Max Combo: ${maxCombo}`;
+    endScreen.classList.remove('hidden');
+  });
+
+  document.getElementById('start-btn').addEventListener('click', startGame);
+  document.getElementById('restart-btn').addEventListener('click', startGame);
+
+  let frame = 0;
+  function draw() {
+    frame++;
+    const w = canvas.width;
+    const h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+
+    // Draw background image fitted with subtle beat bounce
+    const bounce = singPulse * 6;
+    if (bgImg.complete && bgImg.naturalWidth > 0) {
+      const scale = Math.max(w / bgImg.naturalWidth, h / bgImg.naturalHeight);
+      const dw = bgImg.naturalWidth * scale;
+      const dh = bgImg.naturalHeight * scale;
+      ctx.drawImage(bgImg, (w - dw) / 2, (h - dh) / 2 - bounce * 0.5, dw, dh + bounce);
+    } else {
+      ctx.fillStyle = '#2b124c';
+      ctx.fillRect(0, 0, w, h);
+    }
+
+    // Singing glow on blue-haired catgirl
+    if (singPulse > 0.02) {
+      const g = ctx.createRadialGradient(w * 0.44, h * 0.5, 10, w * 0.44, h * 0.5, Math.min(w, h) * 0.28);
+      g.addColorStop(0, `rgba(98, 227, 255, ${singPulse * 0.45})`);
+      g.addColorStop(1, 'rgba(98, 227, 255, 0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+      singPulse *= 0.9;
+    }
+
+    // Animated cigarette smoke from purple-hoodie character
+    if (frame % 7 === 0) spawnSmoke();
+    for (let i = smokePuffs.length - 1; i >= 0; i--) {
+      const p = smokePuffs[i];
+      p.x += p.vx + Math.sin(frame * 0.05 + i) * 0.25;
+      p.y += p.vy;
+      p.r += 0.12;
+      p.alpha -= 0.008;
+      if (p.alpha <= 0) { smokePuffs.splice(i, 1); continue; }
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(235, 235, 245, ${p.alpha})`;
+      ctx.fill();
+    }
+
+    // Animated embers around the burning devil
+    if (frame % 5 === 0) spawnEmber();
+    for (let i = embers.length - 1; i >= 0; i--) {
+      const e = embers[i];
+      e.x += e.vx;
+      e.y += e.vy;
+      e.alpha -= 0.015;
+      if (e.alpha <= 0) { embers.splice(i, 1); continue; }
+      ctx.beginPath();
+      ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
+      ctx.fillStyle = e.color;
+      ctx.globalAlpha = e.alpha;
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+
+    // Draw receptor bar & scrolling notes
+    const laneCount = 4;
+    const laneGap = Math.min(w * 0.16, 92);
+    const startX = w / 2 - (laneGap * 1.5);
+    const receptorY = Math.min(h * 0.16, 130);
+    const speedPxPerSec = Math.max(260, h * 0.48);
+
+    // Receptor circles
+    for (let i = 0; i < laneCount; i++) {
+      const x = startX + i * laneGap;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(x, receptorY, 26, 0, Math.PI * 2);
+      ctx.fillStyle = lanePressed[i] ? laneColors[i] : 'rgba(15, 6, 30, 0.55)';
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = lanePressed[i] ? '#fff' : laneColors[i];
+      ctx.stroke();
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 26px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(laneSymbols[i], x, receptorY + 1);
+      ctx.restore();
+    }
+
+    if (playing) {
+      const now = music.currentTime;
+      for (const n of notes) {
+        if (n.hit || n.missed) continue;
+        const dt = n.time - now;
+        if (dt < -0.22) {
+          n.missed = true;
+          misses++;
+          combo = 0;
+          health = Math.max(0, health - 5);
+          addFloatText('MISS', '#ff4444');
+          updateHUD();
+          continue;
+        }
+        const y = receptorY + dt * speedPxPerSec;
+        if (y > -40 && y < h + 40) {
+          const x = startX + n.lane * laneGap;
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(x, y, 24, 0, Math.PI * 2);
+          ctx.fillStyle = laneColors[n.lane];
+          ctx.fill();
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = '#fff';
+          ctx.stroke();
+          ctx.fillStyle = '#fff';
+          ctx.font = 'bold 24px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(laneSymbols[n.lane], x, y + 1);
+          ctx.restore();
+        }
+      }
+    }
+
+    // Musical notes particles
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.alpha -= 0.02;
+      if (p.alpha <= 0) { particles.splice(i, 1); continue; }
+      ctx.save();
+      ctx.globalAlpha = p.alpha;
+      ctx.font = 'bold 34px sans-serif';
+      ctx.fillStyle = p.color;
+      ctx.fillText(p.sym, p.x, p.y);
+      ctx.restore();
+    }
+
+    // Float rating text
+    for (let i = floatTexts.length - 1; i >= 0; i--) {
+      const f = floatTexts[i];
+      f.y += f.vy;
+      f.alpha -= 0.028;
+      if (f.alpha <= 0) { floatTexts.splice(i, 1); continue; }
+      ctx.save();
+      ctx.globalAlpha = f.alpha;
+      ctx.font = '900 32px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.strokeStyle = '#000';
+      ctx.lineWidth = 5;
+      ctx.strokeText(f.text, f.x, f.y);
+      ctx.fillStyle = f.color;
+      ctx.fillText(f.text, f.x, f.y);
+      ctx.restore();
+    }
+
+    // Health bar near bottom above touch buttons
+    const barW = Math.min(w * 0.6, 360);
+    const barH = 12;
+    const barX = (w - barW) / 2;
+    const barY = h - 102;
+    ctx.fillStyle = '#000';
+    ctx.fillRect(barX - 3, barY - 3, barW + 6, barH + 6);
+    ctx.fillStyle = '#ff2ea6';
+    ctx.fillRect(barX, barY, barW * (health / 100), barH);
+    ctx.fillStyle = '#4eff00';
+    ctx.fillRect(barX + barW * (health / 100), barY, barW * (1 - health / 100), barH);
+
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
+</body>
+</html>

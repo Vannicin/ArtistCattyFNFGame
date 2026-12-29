@@ -1,0 +1,16 @@
+<!DOCTYPE codename-engine-stage>
+<stage name="catty-room" zoom="1" startCamPosX="640" startCamPosY="360" folder="characters/">
+  <box name="wall" x="-300" y="-300" width="1900" height="1400" color="0x482661"/>
+  <box name="border" x="-80" y="145" width="1440" height="427" color="0xE06DCE"/>
+  <box name="paper" x="-80" y="152" width="1440" height="413" color="0xFFFFFF"/>
+  <sprite name="sun" sprite="poses" x="558" y="241" scale="1.38" updateHitbox="true" type="onbeat" beatInterval="2">
+    <anim name="danceLeft" anim="sun0"/>
+    <anim name="danceRight" anim="sun5"/>
+  </sprite>
+  <sprite name="hoodie" sprite="poses" x="38" y="315" scale="1.27" updateHitbox="true" type="onbeat" beatInterval="2">
+    <anim name="danceLeft" anim="hoodie0"/>
+    <anim name="danceRight" anim="hoodie1"/>
+  </sprite>
+  <dad x="882" y="198"/>
+  <boyfriend x="262" y="194"/>
+</stage>

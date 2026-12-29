@@ -1,0 +1,9 @@
+<!DOCTYPE codename-engine-character>
+<character sprite="poses" scale="2" icon="face" color="#FF3858" isPlayer="false" flipX="false">
+  <anim name="idle" anim="devil0" fps="12" loop="false"/>
+  <anim name="singLEFT" anim="devil1" fps="12" loop="false"/>
+  <anim name="singDOWN" anim="devil2" fps="12" loop="false"/>
+  <anim name="singUP" anim="devil3" fps="12" loop="false"/>
+  <anim name="singRIGHT" anim="devil4" fps="12" loop="false"/>
+  <anim name="hey" anim="devil5" fps="12" loop="false"/>
+</character>

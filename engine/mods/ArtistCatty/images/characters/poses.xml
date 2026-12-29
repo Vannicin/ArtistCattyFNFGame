@@ -1,0 +1,25 @@
+<TextureAtlas imagePath="poses.png">
+  <SubTexture name="catty00000" x="18" y="83" width="119" height="182"/>
+  <SubTexture name="catty10000" x="141" y="83" width="119" height="182"/>
+  <SubTexture name="catty20000" x="264" y="83" width="118" height="182"/>
+  <SubTexture name="catty30000" x="386" y="83" width="119" height="182"/>
+  <SubTexture name="catty40000" x="509" y="83" width="119" height="182"/>
+  <SubTexture name="catty50000" x="632" y="83" width="118" height="182"/>
+  <SubTexture name="devil00000" x="18" y="336" width="119" height="180"/>
+  <SubTexture name="devil10000" x="141" y="336" width="119" height="180"/>
+  <SubTexture name="devil20000" x="264" y="336" width="118" height="180"/>
+  <SubTexture name="devil30000" x="386" y="336" width="119" height="180"/>
+  <SubTexture name="devil40000" x="509" y="336" width="119" height="180"/>
+  <SubTexture name="devil50000" x="632" y="336" width="118" height="180"/>
+  <SubTexture name="hoodie00000" x="27" y="586" width="141" height="182"/>
+  <SubTexture name="hoodie10000" x="172" y="586" width="140" height="182"/>
+  <SubTexture name="hoodie20000" x="316" y="586" width="141" height="182"/>
+  <SubTexture name="hoodie30000" x="461" y="586" width="141" height="182"/>
+  <SubTexture name="hoodie40000" x="606" y="586" width="141" height="182"/>
+  <SubTexture name="sun00000" x="18" y="813" width="119" height="184"/>
+  <SubTexture name="sun10000" x="141" y="813" width="119" height="184"/>
+  <SubTexture name="sun20000" x="264" y="813" width="118" height="184"/>
+  <SubTexture name="sun30000" x="386" y="813" width="119" height="184"/>
+  <SubTexture name="sun40000" x="509" y="813" width="119" height="184"/>
+  <SubTexture name="sun50000" x="632" y="813" width="118" height="184"/>
+</TextureAtlas>
