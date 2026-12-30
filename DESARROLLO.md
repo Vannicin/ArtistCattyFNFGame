@@ -1,18 +1,27 @@
-﻿# ArtistCatty
+﻿# Desarrollo de ArtistCatty
 
-Abre Jugar.cmd en Windows. El lanzador carga ArtistCatty directamente. Entra a Freeplay → Looping the Rooms ft. Hatsune Miku → Normal. Si abres el ejecutable del motor por separado, usa Tab en el menú principal para elegir ArtistCatty. El modo desarrollador es opcional.
+El mod está en `engine/mods/ArtistCatty`. Abre `Jugar.cmd` para probarlo. El ejecutable del motor se instala por separado. El HTML y LEEME.txt pertenecen al prototipo anterior.
 
-El mod está en engine/mods/ArtistCatty. Para trasladarlo a otro equipo copia esa carpeta dentro de mods de Codename Engine 1.0.1. La instalación local queda excluida de Git. El HTML y LEEME.txt pertenecen al prototipo anterior.
+## Canción y mapas
 
-## Primera canción
+Looping the Rooms ft. Hatsune Miku de ルシノ (Rusino) usa 162 BPM. Inst.ogg contiene la mezcla completa del MP3 aportado. Los fallos no silencian la voz.
 
-Looping the Rooms ft. Hatsune Miku de ルシノ / rusino. Inst.ogg contiene la mezcla completa del MP3 aportado. Los fallos no silencian la voz. El mapa Normal conserva 162 BPM como referencia. El mapa combina 21 frases estimadas a partir de la voz separada localmente y dos coros para Catty. Cada coro tiene 56 notas, distribuidas en cuatro bloques de 8, 20, 8 y 20. Las entradas son 38,571 s y 85,978 s. Se ajustó la última repetición al corte del audio. Catty abre a los 2,99 segundos en los cuatro carriles izquierdos. La CPU responde a la derecha a los 8,94 segundos. Revisar a oído las entradas suaves y los sostenidos en el Chart Editor antes de publicar.
+En `songs/looping-the-rooms/charts`, edita `normal.json` o `hard.json` con el Chart Editor. Los mapas son independientes. Conserva a Catty a la izquierda y al diablito a la derecha. Normal tiene una velocidad de 2,70. Hard usa 3,15 y añade acordes de dos flechas y respuestas compartidas.
 
-Para añadir otra canción crea otra carpeta en songs y agrega su identificador en data/config/freeplaySonglist.txt. Cada canción tiene meta.json, charts/normal.json, events.json y song/Inst.ogg.
+Los coros empiezan a los 38,571 y 85,978 segundos. El verso 3 se ajustó a partir de la voz estimada y la letra. Revisa a oído las entradas suaves y la pausa entre 109,6 y 121,5 segundos.
 
-## Arte en desarrollo
+Para añadir otra canción crea su carpeta en `songs` con meta.json, charts, events.json y song/Inst.ogg. Agrega su identificador en `data/config/freeplaySonglist.txt`.
 
-images/characters/poses.xml referencia 23 cuadros de la guía original convertida a PNG. El escenario de ensayo usa fondo blanco para integrar las poses. Catty juega a la izquierda. El demonio responde a la derecha. El sol y el chico de morado son sprites del escenario sin carriles de canto.
+## Animaciones
 
-Para la siguiente versión exportar un GIF transparente por acción con encuadre y apoyo de pies estables, o secuencias PNG con alfa. Priorizar idle, singLEFT, singDOWN, singUP y singRIGHT de cada cantante. Para los espectadores bastan danceLeft y danceRight. Reservar el fondo limpio sin interfaz ni personajes. Los iconos y los gestos de fallo son provisionales.
+Los GIF originales de 640 × 360 y 30 fotogramas a 10 fps están en `contenidofnfartistcatty`. El juego carga los atlas PNG y XML de `images/characters`. Rolo y Vanni se animan en bucle. Ajusta sus posiciones en `data/stages/catty-room.xml`.
 
+Ejecuta `node tools/import-sprites.cjs` desde la raíz con Node.js, FFmpeg y FFprobe para regenerar los atlas, los XML de los cantantes, los iconos y los fondos. Se conservan los originales. El importador limpia el halo exterior de los cuatro personajes. Para que el diablito mire a la izquierda se invierten los cuadros 0 a 4 y 15 a 29.
+
+Los fallos usan `artistcattyconfondo.gif`. El importador elimina el fondo blanco exterior y separa los cuadros 2 a 9, 10 a 16, 17 a 22 y 23 a 29 en las cuatro direcciones. Los dos primeros son de reposo. El archivo `artistcattyfailsfnf.gif` de un solo cuadro se conserva como referencia.
+
+## Portada, cargas y barra de vida
+
+El importador convierte `portada.png` y `pantalladecarga.png` de la carpeta de contenido al formato PNG del motor. La portada se configura en `data/titlescreen/titlescreen.xml` y el aviso de Enter en `data/states/TitleState.hx`. El mod usa `data/artistcatty-loading.hx` para las transiciones entre pantallas.
+
+Cada archivo `images/icons/<personaje>/icon.png` contiene las caras normal, en desventaja y en ventaja, en ese orden. Si cambias los GIF, revisa los fotogramas y coordenadas en `expressions` dentro del importador.

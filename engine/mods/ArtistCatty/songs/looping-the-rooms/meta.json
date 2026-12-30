@@ -1,11 +1,12 @@
 {
   "displayName": "Looping the Rooms ft. Hatsune Miku",
   "bpm": 162,
-  "icon": "face",
+  "icon": "catty",
   "color": "#51DBFF",
   "needsVoices": false,
   "difficulties": [
-    "normal"
+    "normal",
+    "hard"
   ],
   "coopAllowed": false,
   "opponentModeAllowed": false

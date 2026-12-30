@@ -1,16 +1,12 @@
 <!DOCTYPE codename-engine-stage>
 <stage name="catty-room" zoom="1" startCamPosX="640" startCamPosY="360" folder="characters/">
-  <box name="wall" x="-300" y="-300" width="1900" height="1400" color="0x482661"/>
-  <box name="border" x="-80" y="145" width="1440" height="427" color="0xE06DCE"/>
-  <box name="paper" x="-80" y="152" width="1440" height="413" color="0xFFFFFF"/>
-  <sprite name="sun" sprite="poses" x="558" y="241" scale="1.38" updateHitbox="true" type="onbeat" beatInterval="2">
-    <anim name="danceLeft" anim="sun0"/>
-    <anim name="danceRight" anim="sun5"/>
+  <sprite name="room" sprite="room" x="-34" y="-18" scale="1.03" updateHitbox="true" />
+  <sprite name="vanni" sprite="vanni" x="567" y="127" scale="1.32" updateHitbox="true" type="loop">
+    <anim name="idle" anim="idle_" fps="10" loop="true"/>
   </sprite>
-  <sprite name="hoodie" sprite="poses" x="38" y="315" scale="1.27" updateHitbox="true" type="onbeat" beatInterval="2">
-    <anim name="danceLeft" anim="hoodie0"/>
-    <anim name="danceRight" anim="hoodie1"/>
+  <sprite name="rolo" sprite="rolo" x="32" y="181" scale="1.45" updateHitbox="true" type="loop">
+    <anim name="idle" anim="idle_" fps="10" loop="true"/>
   </sprite>
-  <dad x="882" y="198"/>
-  <boyfriend x="262" y="194"/>
+  <dad x="792" y="222"/>
+  <boyfriend x="274" y="234"/>
 </stage>

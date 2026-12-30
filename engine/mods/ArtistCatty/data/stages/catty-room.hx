@@ -23,8 +23,6 @@ function postCreate() {
     player.cpu = false;
     rival.cpu = true;
     healthBar.flipX = true;
-    iconP1.color = 0xFF47DFFA;
-    iconP2.color = 0xFFFF3858;
 }
 
 var labeled = false;
@@ -38,8 +36,6 @@ function postUpdate(elapsed) {
     }
     // El motor coloca P1 a la derecha en cada fotograma.
     var split = healthBar.x + healthBar.width * healthBar.percent / 100;
-    iconP1.x = split - iconP1.width + 26;
-    iconP2.x = split - 26;
+    iconP1.x = split - iconP1.width + 10;
+    iconP2.x = split - 10;
 }
-
-

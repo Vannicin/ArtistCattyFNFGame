@@ -1,0 +1,7 @@
+<!DOCTYPE codename-titlestate>
+<titlestate>
+  <sprites folder="menus/artistcatty">
+    <sprite name="cover" sprite="portada" x="-24" y="0" scale="0.979" updateHitbox="true"/>
+  </sprites>
+  <intro length="0"/>
+</titlestate>

@@ -2,7 +2,7 @@
   "codenameChart": true,
   "chartVersion": "1.6.0",
   "stage": "catty-room",
-  "scrollSpeed": 2.25,
+  "scrollSpeed": 2.7,
   "noteTypes": [],
   "strumLines": [
     {
@@ -454,32 +454,50 @@
           "sLen": 0
         },
         {
+          "time": 65820,
+          "id": 3,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "time": 66010,
+          "id": 1,
+          "type": 0,
+          "sLen": 0
+        },
+        {
           "time": 66120,
-          "id": 0,
+          "id": 2,
           "type": 0,
           "sLen": 0
         },
         {
           "time": 66360,
-          "id": 3,
-          "type": 0,
-          "sLen": 0
-        },
-        {
-          "time": 66530,
           "id": 0,
           "type": 0,
           "sLen": 0
         },
         {
+          "time": 66530,
+          "id": 1,
+          "type": 0,
+          "sLen": 0
+        },
+        {
           "time": 66720,
+          "id": 2,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "time": 67025,
           "id": 3,
           "type": 0,
-          "sLen": 570
+          "sLen": 235
         },
         {
           "time": 74330,
-          "id": 2,
+          "id": 3,
           "type": 0,
           "sLen": 0
         },
@@ -491,25 +509,43 @@
         },
         {
           "time": 74700,
+          "id": 0,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "time": 74865,
           "id": 2,
           "type": 0,
           "sLen": 0
         },
         {
           "time": 75030,
-          "id": 0,
+          "id": 1,
           "type": 0,
           "sLen": 0
         },
         {
-          "time": 75490,
+          "time": 75235,
           "id": 2,
           "type": 0,
           "sLen": 0
         },
         {
-          "time": 75800,
+          "time": 75490,
           "id": 0,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "time": 75610,
+          "id": 3,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "time": 75800,
+          "id": 1,
           "type": 0,
           "sLen": 0
         },
@@ -521,7 +557,7 @@
         },
         {
           "time": 76380,
-          "id": 1,
+          "id": 0,
           "type": 0,
           "sLen": 0
         },
@@ -532,86 +568,110 @@
           "sLen": 0
         },
         {
+          "time": 76740,
+          "id": 1,
+          "type": 0,
+          "sLen": 0
+        },
+        {
           "time": 76930,
-          "id": 0,
+          "id": 2,
           "type": 0,
           "sLen": 0
         },
         {
-          "time": 77280,
           "id": 3,
+          "time": 100374,
           "type": 0,
           "sLen": 0
         },
         {
-          "time": 77470,
-          "id": 2,
-          "type": 0,
-          "sLen": 0
-        },
-        {
-          "time": 98630,
-          "id": 0,
-          "type": 0,
-          "sLen": 330
-        },
-        {
-          "time": 99010,
-          "id": 2,
-          "type": 0,
-          "sLen": 0
-        },
-        {
-          "time": 99340,
-          "id": 3,
-          "type": 0,
-          "sLen": 500
-        },
-        {
-          "time": 99890,
-          "id": 2,
-          "type": 0,
-          "sLen": 0
-        },
-        {
-          "time": 100060,
-          "id": 0,
-          "type": 0,
-          "sLen": 340
-        },
-        {
-          "time": 100450,
           "id": 1,
+          "time": 100553,
           "type": 0,
           "sLen": 0
         },
         {
-          "time": 100630,
-          "id": 3,
-          "type": 0,
-          "sLen": 0
-        },
-        {
-          "time": 100820,
           "id": 2,
+          "time": 100809,
           "type": 0,
-          "sLen": 0
+          "sLen": 310
         },
         {
-          "time": 104470,
-          "id": 3,
-          "type": 0,
-          "sLen": 0
-        },
-        {
-          "time": 104700,
           "id": 0,
+          "time": 101359,
           "type": 0,
           "sLen": 0
         },
         {
-          "time": 105060,
           "id": 1,
+          "time": 101513,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "id": 2,
+          "time": 101756,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "id": 3,
+          "time": 104478,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "id": 1,
+          "time": 104660,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "id": 0,
+          "time": 104883,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "id": 2,
+          "time": 105069,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "id": 1,
+          "time": 105214,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "id": 3,
+          "time": 105565,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "id": 0,
+          "time": 105737,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "id": 1,
+          "time": 106030,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "id": 2,
+          "time": 106326,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "id": 3,
+          "time": 106487,
           "type": 0,
           "sLen": 0
         },
@@ -1535,135 +1595,375 @@
         },
         {
           "time": 62650,
-          "id": 1,
+          "id": 2,
           "type": 0,
           "sLen": 0
         },
         {
           "time": 62840,
-          "id": 0,
+          "id": 1,
           "type": 0,
           "sLen": 0
         },
         {
           "time": 63030,
-          "id": 1,
+          "id": 3,
           "type": 0,
           "sLen": 0
         },
         {
           "time": 63200,
-          "id": 0,
+          "id": 2,
           "type": 0,
           "sLen": 0
         },
         {
           "time": 63380,
-          "id": 1,
+          "id": 3,
           "type": 0,
           "sLen": 0
         },
         {
           "time": 63580,
-          "id": 0,
+          "id": 1,
           "type": 0,
           "sLen": 0
         },
         {
           "time": 63760,
-          "id": 1,
+          "id": 0,
           "type": 0,
           "sLen": 610
         },
         {
-          "time": 72480,
+          "time": 68765,
           "id": 0,
           "type": 0,
-          "sLen": 320
+          "sLen": 0
         },
         {
-          "time": 73120,
+          "time": 68945,
           "id": 1,
           "type": 0,
-          "sLen": 450
+          "sLen": 0
+        },
+        {
+          "time": 69130,
+          "id": 3,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "time": 69320,
+          "id": 2,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "time": 69510,
+          "id": 1,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "time": 69690,
+          "id": 2,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "time": 69900,
+          "id": 0,
+          "type": 0,
+          "sLen": 280
+        },
+        {
+          "time": 71730,
+          "id": 0,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "time": 71910,
+          "id": 2,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "time": 72105,
+          "id": 1,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "time": 72280,
+          "id": 3,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "time": 72480,
+          "id": 2,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "time": 72720,
+          "id": 0,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "time": 72855,
+          "id": 1,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "time": 73020,
+          "id": 3,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "time": 73195,
+          "id": 1,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "time": 73385,
+          "id": 2,
+          "type": 0,
+          "sLen": 180
+        },
+        {
+          "time": 77280,
+          "id": 0,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "time": 77470,
+          "id": 2,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "time": 77655,
+          "id": 1,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "time": 77825,
+          "id": 3,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "time": 78050,
+          "id": 1,
+          "type": 0,
+          "sLen": 0
         },
         {
           "time": 78220,
-          "id": 3,
+          "id": 2,
           "type": 0,
           "sLen": 0
         },
         {
           "time": 78400,
-          "id": 1,
+          "id": 0,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "time": 78595,
+          "id": 3,
           "type": 0,
           "sLen": 0
         },
         {
           "time": 78760,
+          "id": 1,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "time": 78960,
+          "id": 3,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "time": 79100,
           "id": 2,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "time": 79240,
+          "id": 0,
           "type": 0,
           "sLen": 0
         },
         {
           "time": 79450,
+          "id": 1,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "time": 79590,
           "id": 0,
           "type": 0,
           "sLen": 0
         },
         {
-          "time": 79880,
-          "id": 3,
+          "time": 79780,
+          "id": 2,
           "type": 0,
           "sLen": 0
         },
         {
-          "time": 80240,
+          "time": 80035,
           "id": 0,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "time": 80235,
+          "id": 1,
           "type": 0,
           "sLen": 0
         },
         {
           "time": 80440,
-          "id": 2,
+          "id": 3,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "time": 80610,
+          "id": 0,
           "type": 0,
           "sLen": 0
         },
         {
           "time": 80770,
-          "id": 3,
-          "type": 0,
-          "sLen": 0
-        },
-        {
-          "time": 81000,
           "id": 1,
           "type": 0,
           "sLen": 0
         },
         {
-          "time": 81180,
+          "time": 80940,
           "id": 3,
           "type": 0,
           "sLen": 0
         },
         {
-          "time": 81370,
-          "id": 1,
-          "type": 0,
-          "sLen": 0
-        },
-        {
-          "time": 81910,
+          "time": 81175,
           "id": 2,
           "type": 0,
-          "sLen": 450
+          "sLen": 0
         },
         {
-          "time": 82410,
+          "time": 81365,
+          "id": 1,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "time": 81530,
+          "id": 2,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "time": 81760,
+          "id": 0,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "time": 81915,
           "id": 3,
           "type": 0,
           "sLen": 0
+        },
+        {
+          "time": 82105,
+          "id": 1,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "time": 82255,
+          "id": 2,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "time": 82415,
+          "id": 0,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "time": 82625,
+          "id": 3,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "time": 83015,
+          "id": 3,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "time": 83200,
+          "id": 2,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "time": 83385,
+          "id": 1,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "time": 83570,
+          "id": 0,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "time": 83755,
+          "id": 2,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "time": 83940,
+          "id": 3,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "time": 84125,
+          "id": 1,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "time": 84310,
+          "id": 0,
+          "type": 0,
+          "sLen": 155
         },
         {
           "time": 85978,
@@ -2002,70 +2302,166 @@
           "sLen": 0
         },
         {
-          "time": 101360,
           "id": 2,
+          "time": 98374,
           "type": 0,
-          "sLen": 0
+          "sLen": 500
         },
         {
-          "time": 101500,
-          "id": 3,
-          "type": 0,
-          "sLen": 350
-        },
-        {
-          "time": 101920,
-          "id": 1,
-          "type": 0,
-          "sLen": 700
-        },
-        {
-          "time": 102740,
-          "id": 3,
-          "type": 0,
-          "sLen": 0
-        },
-        {
-          "time": 103030,
-          "id": 1,
-          "type": 0,
-          "sLen": 320
-        },
-        {
-          "time": 103400,
-          "id": 2,
-          "type": 0,
-          "sLen": 0
-        },
-        {
-          "time": 103540,
-          "id": 3,
-          "type": 0,
-          "sLen": 360
-        },
-        {
-          "time": 107250,
           "id": 0,
-          "type": 0,
-          "sLen": 380
-        },
-        {
-          "time": 107970,
-          "id": 2,
+          "time": 99083,
           "type": 0,
           "sLen": 0
         },
         {
-          "time": 108390,
           "id": 1,
+          "time": 99328,
           "type": 0,
           "sLen": 0
         },
         {
-          "time": 108580,
-          "id": 0,
+          "id": 3,
+          "time": 99526,
           "type": 0,
           "sLen": 0
+        },
+        {
+          "id": 2,
+          "time": 99733,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "id": 1,
+          "time": 99877,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "id": 0,
+          "time": 100061,
+          "type": 0,
+          "sLen": 220
+        },
+        {
+          "id": 0,
+          "time": 101912,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "id": 1,
+          "time": 102052,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "id": 3,
+          "time": 102299,
+          "type": 0,
+          "sLen": 240
+        },
+        {
+          "id": 2,
+          "time": 102738,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "id": 1,
+          "time": 103026,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "id": 0,
+          "time": 103171,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "id": 2,
+          "time": 103399,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "id": 3,
+          "time": 103534,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "id": 1,
+          "time": 103732,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "id": 2,
+          "time": 103879,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "id": 0,
+          "time": 104288,
+          "type": 0,
+          "sLen": 135
+        },
+        {
+          "id": 0,
+          "time": 106703,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "id": 1,
+          "time": 107070,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "id": 3,
+          "time": 107395,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "id": 2,
+          "time": 107718,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "id": 0,
+          "time": 107980,
+          "type": 0,
+          "sLen": 220
+        },
+        {
+          "id": 1,
+          "time": 108395,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "id": 3,
+          "time": 108586,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "id": 2,
+          "time": 108804,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "id": 0,
+          "time": 108997,
+          "type": 0,
+          "sLen": 400
         },
         {
           "time": 127650,
@@ -2307,14 +2703,14 @@
     },
     {
       "name": "Camera Movement",
-      "time": 65900,
+      "time": 65600,
       "params": [
         0
       ]
     },
     {
       "name": "Camera Movement",
-      "time": 72260,
+      "time": 68545,
       "params": [
         1
       ]
@@ -2328,7 +2724,7 @@
     },
     {
       "name": "Camera Movement",
-      "time": 78000,
+      "time": 77060,
       "params": [
         1
       ]
@@ -2342,31 +2738,38 @@
     },
     {
       "name": "Camera Movement",
-      "time": 98410,
-      "params": [
-        0
-      ]
-    },
-    {
-      "name": "Camera Movement",
-      "time": 101140,
       "params": [
         1
-      ]
+      ],
+      "time": 98154
     },
     {
       "name": "Camera Movement",
-      "time": 104250,
       "params": [
         0
-      ]
+      ],
+      "time": 100154
     },
     {
       "name": "Camera Movement",
-      "time": 107030,
       "params": [
         1
-      ]
+      ],
+      "time": 101692
+    },
+    {
+      "name": "Camera Movement",
+      "params": [
+        0
+      ],
+      "time": 104258
+    },
+    {
+      "name": "Camera Movement",
+      "params": [
+        1
+      ],
+      "time": 106483
     },
     {
       "name": "Camera Movement",
