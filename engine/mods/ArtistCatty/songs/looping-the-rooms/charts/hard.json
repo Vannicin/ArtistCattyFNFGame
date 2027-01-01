@@ -16,6 +16,78 @@
       "strumLinePos": 0.75,
       "notes": [
         {
+          "time": 2990,
+          "id": 3,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "time": 2990,
+          "id": 0,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "time": 3120,
+          "id": 0,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "time": 3390,
+          "id": 3,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "time": 3570,
+          "id": 1,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "time": 3760,
+          "id": 0,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "time": 4140,
+          "id": 3,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "time": 4500,
+          "id": 1,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "time": 4870,
+          "id": 3,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "time": 5020,
+          "id": 1,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "time": 5230,
+          "id": 2,
+          "type": 0,
+          "sLen": 320
+        },
+        {
+          "time": 5620,
+          "id": 3,
+          "type": 0,
+          "sLen": 0
+        },
+        {
           "time": 8940,
           "id": 3,
           "type": 0,
@@ -330,6 +402,12 @@
         {
           "time": 36190,
           "id": 1,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "time": 36560,
+          "id": 2,
           "type": 0,
           "sLen": 0
         },
@@ -807,78 +885,6 @@
       "keyCount": 4,
       "strumLinePos": 0.25,
       "notes": [
-        {
-          "time": 2990,
-          "id": 3,
-          "type": 0,
-          "sLen": 0
-        },
-        {
-          "time": 2990,
-          "id": 0,
-          "type": 0,
-          "sLen": 0
-        },
-        {
-          "time": 3120,
-          "id": 0,
-          "type": 0,
-          "sLen": 0
-        },
-        {
-          "time": 3390,
-          "id": 3,
-          "type": 0,
-          "sLen": 0
-        },
-        {
-          "time": 3570,
-          "id": 1,
-          "type": 0,
-          "sLen": 0
-        },
-        {
-          "time": 3760,
-          "id": 0,
-          "type": 0,
-          "sLen": 0
-        },
-        {
-          "time": 4140,
-          "id": 3,
-          "type": 0,
-          "sLen": 0
-        },
-        {
-          "time": 4500,
-          "id": 1,
-          "type": 0,
-          "sLen": 0
-        },
-        {
-          "time": 4870,
-          "id": 3,
-          "type": 0,
-          "sLen": 0
-        },
-        {
-          "time": 5020,
-          "id": 1,
-          "type": 0,
-          "sLen": 0
-        },
-        {
-          "time": 5230,
-          "id": 2,
-          "type": 0,
-          "sLen": 320
-        },
-        {
-          "time": 5620,
-          "id": 3,
-          "type": 0,
-          "sLen": 0
-        },
         {
           "time": 5900,
           "id": 0,
@@ -1380,6 +1386,12 @@
         {
           "time": 36190,
           "id": 2,
+          "type": 0,
+          "sLen": 0
+        },
+        {
+          "time": 36560,
+          "id": 1,
           "type": 0,
           "sLen": 0
         },
@@ -3280,6 +3292,13 @@
     {
       "name": "Camera Movement",
       "time": 2770,
+      "params": [
+        0
+      ]
+    },
+    {
+      "name": "Camera Movement",
+      "time": 5680,
       "params": [
         1
       ]

@@ -1,0 +1,32 @@
+<TextureAtlas imagePath="catty-gameover.png">
+  <SubTexture name="fall_0000" x="2" y="2" width="504" height="432"/>
+  <SubTexture name="fall_0001" x="510" y="2" width="504" height="432"/>
+  <SubTexture name="fall_0002" x="1018" y="2" width="504" height="432"/>
+  <SubTexture name="fall_0003" x="1526" y="2" width="504" height="432"/>
+  <SubTexture name="fall_0004" x="2034" y="2" width="504" height="432"/>
+  <SubTexture name="fall_0005" x="2542" y="2" width="504" height="432"/>
+  <SubTexture name="fall_0006" x="2" y="438" width="504" height="432"/>
+  <SubTexture name="fall_0007" x="510" y="438" width="504" height="432"/>
+  <SubTexture name="fall_0008" x="1018" y="438" width="504" height="432"/>
+  <SubTexture name="fall_0009" x="1526" y="438" width="504" height="432"/>
+  <SubTexture name="fall_0010" x="2034" y="438" width="504" height="432"/>
+  <SubTexture name="fall_0011" x="2542" y="438" width="504" height="432"/>
+  <SubTexture name="fall_0012" x="2" y="874" width="504" height="432"/>
+  <SubTexture name="fall_0013" x="510" y="874" width="504" height="432"/>
+  <SubTexture name="fall_0014" x="1018" y="874" width="504" height="432"/>
+  <SubTexture name="fall_0015" x="1526" y="874" width="504" height="432"/>
+  <SubTexture name="fall_0016" x="2034" y="874" width="504" height="432"/>
+  <SubTexture name="fall_0017" x="2542" y="874" width="504" height="432"/>
+  <SubTexture name="fall_0018" x="2" y="1310" width="504" height="432"/>
+  <SubTexture name="fall_0019" x="510" y="1310" width="504" height="432"/>
+  <SubTexture name="fall_0020" x="1018" y="1310" width="504" height="432"/>
+  <SubTexture name="fall_0021" x="1526" y="1310" width="504" height="432"/>
+  <SubTexture name="fall_0022" x="2034" y="1310" width="504" height="432"/>
+  <SubTexture name="fall_0023" x="2542" y="1310" width="504" height="432"/>
+  <SubTexture name="fall_0024" x="2" y="1746" width="504" height="432"/>
+  <SubTexture name="fall_0025" x="510" y="1746" width="504" height="432"/>
+  <SubTexture name="fall_0026" x="1018" y="1746" width="504" height="432"/>
+  <SubTexture name="fall_0027" x="1526" y="1746" width="504" height="432"/>
+  <SubTexture name="fall_0028" x="2034" y="1746" width="504" height="432"/>
+  <SubTexture name="fall_0029" x="2542" y="1746" width="504" height="432"/>
+</TextureAtlas>

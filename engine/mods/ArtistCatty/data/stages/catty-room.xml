@@ -1,12 +1,12 @@
 <!DOCTYPE codename-engine-stage>
 <stage name="catty-room" zoom="1" startCamPosX="640" startCamPosY="360" folder="characters/">
   <sprite name="room" sprite="room" x="-34" y="-18" scale="1.03" updateHitbox="true" />
-  <sprite name="vanni" sprite="vanni" x="567" y="127" scale="1.32" updateHitbox="true" type="loop">
+  <sprite name="vanni" sprite="vanni" x="567" y="127" scale="0.66" updateHitbox="true" type="loop">
     <anim name="idle" anim="idle_" fps="10" loop="true"/>
   </sprite>
   <sprite name="rolo" sprite="rolo" x="32" y="181" scale="1.45" updateHitbox="true" type="loop">
     <anim name="idle" anim="idle_" fps="10" loop="true"/>
   </sprite>
-  <dad x="792" y="222"/>
-  <boyfriend x="274" y="234"/>
+  <dad x="750" y="180"/>
+  <boyfriend x="232" y="198"/>
 </stage>

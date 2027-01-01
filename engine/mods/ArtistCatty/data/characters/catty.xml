@@ -1,5 +1,5 @@
 <!DOCTYPE codename-engine-character>
-<character sprite="catty" scale="1.46" icon="catty" color="#47DFFA" isPlayer="true" flipX="true">
+<character sprite="catty" scale="1.216667" icon="catty" color="#47DFFA" isPlayer="true" flipX="true">
   <anim name="idle" anim="idle_" fps="10" loop="true"/>
   <anim name="singLEFT" anim="singLEFT_" fps="10" loop="false"/>
   <anim name="singDOWN" anim="singDOWN_" fps="10" loop="false"/>
@@ -10,4 +10,6 @@
   <anim name="singDOWNmiss" anim="singDOWNmiss_" fps="10" loop="false"/>
   <anim name="singUPmiss" anim="singUPmiss_" fps="10" loop="false"/>
   <anim name="singRIGHTmiss" anim="singRIGHTmiss_" fps="10" loop="false"/>
+  <anim name="scared" anim="scared_" fps="10" loop="false"/>
+  <anim name="heyMiss" anim="heyMiss_" fps="10" loop="false"/>
 </character>
